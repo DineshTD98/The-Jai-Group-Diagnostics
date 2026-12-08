@@ -43,6 +43,10 @@ export function CompanyDetailDrawer({
   const relevantActivities = activities.filter(a => a.company_id === company.id);
   const relevantProjects = companyProjects.filter(cp => cp.company_id === company.id);
   const relevantInterests = productInterests.filter(pi => pi.company_id === company.id);
+  const website = company.website?.trim();
+  const websiteHref = website
+    ? (/^https?:\/\//i.test(website) ? website : `https://${website}`)
+    : null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -154,6 +158,49 @@ export function CompanyDetailDrawer({
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {activeTab === 'overview' && (
               <div className="space-y-6">
+                {/* Company Profile */}
+                <div className="bg-white rounded-xl p-4 border border-slate-200">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">
+                    Company Profile & Key Details
+                  </h3>
+                  <div className="space-y-3 text-xs">
+                    <div>
+                      <span className="text-slate-500 block mb-1">Website:</span>
+                      {websiteHref ? (
+                        <a
+                          href={websiteHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-medium text-blue-600 hover:underline break-all"
+                        >
+                          <Globe className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{website}</span>
+                          <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                        </a>
+                      ) : (
+                        <span className="text-slate-400 italic">No website added</span>
+                      )}
+                    </div>
+                    <div>
+                      <span className="text-slate-500 block mb-1">Diagnostic Specializations:</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(company.diagnostic_specializations || []).length > 0 ? (
+                          company.diagnostic_specializations.map((specialization, idx) => (
+                            <span
+                              key={`${specialization}-${idx}`}
+                              className="rounded-full bg-blue-50 px-2.5 py-1 font-medium text-blue-700 border border-blue-100"
+                            >
+                              {specialization}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="text-slate-400 italic">No specializations recorded</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Laboratory Capabilities Matrix */}
                 <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-1.5">
