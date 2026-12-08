@@ -247,6 +247,7 @@ const offlineService = {
       ...companyData,
       id: newId,
       company_id: newCompanyId,
+      services: companyData.services || [],
       diagnostic_specializations: companyData.diagnostic_specializations || [],
       accreditations_certifications: companyData.accreditations_certifications || [],
       in_house_laboratory: companyData.in_house_laboratory || 'Yes',

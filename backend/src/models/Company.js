@@ -15,6 +15,7 @@ const companySchema = new mongoose.Schema({
     enum: ['Diagnostic Laboratory','Genetic Testing Company','Pathology Laboratory','Hospital Laboratory','Reference Laboratory','Research Institute','Specialty Clinic','Distributor / Channel Partner'],
     default: 'Diagnostic Laboratory',
   },
+  services: [{ type: String }],
   diagnostic_specializations: [{ type: String }],
 
   // Capabilities

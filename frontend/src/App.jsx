@@ -210,6 +210,7 @@ export function App() {
           country: row.Country || row.country || 'Brazil',
           city: row.City || row.city || 'São Paulo',
           company_type: row.Type || row['Company Type'] || 'Diagnostic Laboratory',
+          services: (row.Services || row.services || '').split(';').map(s => s.trim()).filter(Boolean),
           diagnostic_specializations: (row.Specializations || '').split(';').map(s => s.trim()).filter(Boolean),
           ngs_capability: row.NGS === 'Yes' || row.ngs === true,
           genetic_testing_capability: row['Genetic Testing'] === 'Yes' || row.genetic === true,

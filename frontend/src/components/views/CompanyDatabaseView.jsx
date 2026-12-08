@@ -75,6 +75,7 @@ export function CompanyDatabaseView({
       'City': c.city,
       'Type': c.company_type,
       'Website': c.website || '',
+      'Services': (c.services || []).join('; '),
       'Specializations': (c.diagnostic_specializations || []).join('; '),
       'NGS': c.ngs_capability ? 'Yes' : 'No',
       'Genetic Testing': c.genetic_testing_capability ? 'Yes' : 'No',

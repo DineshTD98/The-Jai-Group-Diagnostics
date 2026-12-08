@@ -18,6 +18,7 @@ export function CompanyFormModal({
     website: '',
     linkedin_url: '',
     company_type: 'Diagnostic Laboratory',
+    services: '',
     diagnostic_specializations: '',
     genetic_testing_capability: false,
     ngs_capability: false,
@@ -46,6 +47,7 @@ export function CompanyFormModal({
     if (initialData) {
       setFormData({
         ...initialData,
+        services: (initialData.services || []).join(', '),
         diagnostic_specializations: (initialData.diagnostic_specializations || []).join(', '),
         accreditations: (initialData.accreditations_certifications || []).join(', '),
       });
@@ -59,6 +61,7 @@ export function CompanyFormModal({
         website: '',
         linkedin_url: '',
         company_type: 'Diagnostic Laboratory',
+        services: '',
         diagnostic_specializations: 'NGS, Molecular Diagnostics',
         genetic_testing_capability: false,
         ngs_capability: false,
@@ -110,6 +113,10 @@ export function CompanyFormModal({
 
     const payload = {
       ...formData,
+      services: formData.services
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean),
       diagnostic_specializations: formData.diagnostic_specializations
         .split(',')
         .map(s => s.trim())
@@ -340,6 +347,17 @@ export function CompanyFormModal({
                 className="w-full px-3 py-1.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="block font-semibold text-slate-700 mb-1">Services Offered (Comma-separated)</label>
+            <input
+              type="text"
+              value={formData.services}
+              onChange={(e) => setFormData({ ...formData, services: e.target.value })}
+              placeholder="e.g. Genetic testing, pathology, oncology screening"
+              className="w-full px-3 py-1.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
           </div>
 
           <div>

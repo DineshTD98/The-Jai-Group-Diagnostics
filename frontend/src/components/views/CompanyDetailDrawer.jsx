@@ -182,6 +182,23 @@ export function CompanyDetailDrawer({
                       )}
                     </div>
                     <div>
+                      <span className="text-slate-500 block mb-1">Services:</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(company.services || []).length > 0 ? (
+                          company.services.map((service, idx) => (
+                            <span
+                              key={`${service}-${idx}`}
+                              className="rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 border border-emerald-100"
+                            >
+                              {service}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="text-slate-400 italic">No services recorded</span>
+                        )}
+                      </div>
+                    </div>
+                    <div>
                       <span className="text-slate-500 block mb-1">Diagnostic Specializations:</span>
                       <div className="flex flex-wrap gap-1.5">
                         {(company.diagnostic_specializations || []).length > 0 ? (
